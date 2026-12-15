@@ -1,0 +1,788 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+:root {
+    --background: #f7f8f9;
+    --white: #ffffff;
+    --primary: #1868db;
+    --text: #172b4d;
+    --secondary: #626262;
+    --border: #c7c7c7;
+    --link: #0052cc;
+}
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, sans-serif;
+
+
+    background-color: var(--background);
+    color: var(--text);
+
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    padding: 40px 16px 30px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   DEMONSTRATION NOTICE
+========================= */
+
+
+.demo-notice {
+    position: fixed;
+    top: 8px;
+    left: 12px;
+
+
+    font-size: 11px;
+    color: #626262;
+    z-index: 5;
+}
+
+
+.demo-description {
+    font-size: 11px;
+    color: #626262;
+    margin-bottom: 15px;
+    line-height: 16px;
+}
+
+
+/* =========================
+   BACKGROUND ILLUSTRATIONS
+========================= */
+
+
+.background-illustrations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+.illustration-left,
+.illustration-right {
+    position: absolute;
+    bottom: 0;
+
+
+    width: 320px;
+    height: 320px;
+
+
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+
+.illustration-left {
+    left: 0;
+
+
+    background-image:
+        url("assets/illustration-left.svg");
+
+
+    background-position: bottom left;
+}
+
+
+.illustration-right {
+    right: 0;
+
+
+    background-image:
+        url("assets/illustration-right.svg");
+
+
+    background-position: bottom right;
+}
+
+
+/* =========================
+   LOGIN CONTAINER
+========================= */
+
+
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 370px;
+    z-index: 1;
+}
+
+
+.login-card {
+    width: 100%;
+    background-color: var(--white);
+    padding: 32px 38px 28px;
+    text-align: center;
+
+
+    border-radius: 2px;
+
+
+    box-shadow:
+        0 0 4px rgba(0, 0, 0, 0.08),
+        0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+
+    margin-bottom: 21px;
+}
+
+
+.jello-symbol {
+    width: 37px;
+    height: 37px;
+    border-radius: 8px;
+
+
+    background: linear-gradient(
+        135deg,
+        #1868db,
+        #0747a6
+    );
+
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+    padding-top: 9px;
+}
+
+
+.jello-symbol span {
+    width: 8px;
+    border-radius: 2px;
+    background-color: white;
+}
+
+
+.jello-symbol span:first-child {
+    height: 19px;
+}
+
+
+.jello-symbol span:last-child {
+    height: 12px;
+}
+
+
+.brand-name {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -1.3px;
+    color: #242424;
+}
+
+
+h1 {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #222222;
+
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   EMAIL AND PASSWORD
+========================= */
+
+
+.form-group {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+
+.field-label {
+    display: block;
+
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #333333;
+
+
+    margin-bottom: 4px;
+}
+
+
+.required {
+    color: #de350b;
+}
+
+
+.email-preview,
+.password-preview {
+    width: 100%;
+    height: 36px;
+
+
+    padding: 8px 6px;
+
+
+    border: 2px solid #388bff;
+    border-radius: 4px;
+
+
+    background: white;
+    color: #333333;
+
+
+    font-size: 12px;
+    text-align: left;
+
+
+    outline: none;
+}
+
+
+.email-preview {
+    cursor: pointer;
+}
+
+
+.email-preview:focus {
+    border-color: #1868db;
+}
+
+
+.password-preview {
+    display: flex;
+    align-items: center;
+
+
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+
+#passwordGroup {
+    animation: fadeIn 0.25s ease;
+}
+
+
+@keyframes fadeIn {
+
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+}
+
+
+/* =========================
+   REMEMBER ME
+========================= */
+
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+
+    padding-left: 4px;
+    margin-bottom: 18px;
+
+
+    font-size: 13px;
+    color: #333333;
+}
+
+
+.remember-me input {
+    width: 13px;
+    height: 13px;
+
+
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+
+.remember-me label {
+    cursor: pointer;
+}
+
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+
+
+    background-color: #a66dd4;
+    color: white;
+
+
+    font-size: 11px;
+    font-weight: 700;
+
+
+    cursor: help;
+}
+
+
+/* =========================
+   CONTINUE / SUBMIT BUTTON
+========================= */
+
+
+.btn-primary {
+    width: 100%;
+    height: 37px;
+
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    background-color: var(--primary);
+    color: white;
+
+
+    border: none;
+    border-radius: 4px;
+
+
+    font-size: 13px;
+    font-weight: 600;
+
+
+    cursor: pointer;
+
+
+    transition: background-color 0.2s;
+}
+
+
+.btn-primary:hover {
+    background-color: #0052cc;
+}
+
+
+.btn-primary:active {
+    background-color: #0747a6;
+}
+
+
+.btn-primary:focus-visible {
+    outline: 2px solid #388bff;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   STATUS MESSAGE
+========================= */
+
+
+#statusMessage {
+    margin-top: 10px;
+
+
+    color: #de350b;
+
+
+    font-size: 12px;
+    line-height: 16px;
+
+
+    text-align: left;
+}
+
+
+/* =========================
+   DIVIDER TEXT
+========================= */
+
+
+.divider-text {
+    margin: 21px 0 14px;
+
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #555555;
+}
+
+
+/* =========================
+   SOCIAL LOGIN OPTIONS
+========================= */
+
+
+.social-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.btn-social {
+    width: 100%;
+    height: 36px;
+
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+
+    background-color: white;
+
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #172b4d;
+
+
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+
+
+    cursor: default;
+    pointer-events: none;
+}
+
+
+.btn-social .icon {
+    display: block;
+
+
+    width: 23px;
+    height: 23px;
+
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   HELP LINKS
+========================= */
+
+
+.help-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+
+    margin-top: 23px;
+
+
+    font-size: 12px;
+    line-height: 16px;
+    color: #333333;
+}
+
+
+.link {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+
+/* =========================
+   FOOTER DIVIDER
+========================= */
+
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid #d5d5d5;
+
+
+    margin: 16px 0 20px;
+}
+
+
+/* =========================
+   Malasian FOOTER
+========================= */
+
+
+.brand-footer {
+    font-size: 10px;
+    color: #666666;
+    line-height: 16px;
+}
+
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #666666;
+
+
+    margin-bottom: 8px;
+}
+
+
+.sub-text {
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+
+.legal-links {
+    font-size: 11px;
+}
+
+
+/* =========================
+   SUCCESS POPUP
+========================= */
+
+
+.success-popup {
+    position: fixed;
+    inset: 0;
+
+
+    margin: auto;
+
+
+    width: 90%;
+    max-width: 360px;
+
+
+    padding: 30px;
+
+
+    border: none;
+    border-radius: 10px;
+
+
+    background-color: white;
+    color: var(--text);
+
+
+    text-align: center;
+
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+.success-popup::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+
+.success-popup[open] {
+    animation: popupIn 0.25s ease;
+}
+
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    width: 65px;
+    height: 65px;
+
+
+    margin: 0 auto 20px;
+
+
+    border: 3px solid #36b37e;
+    border-radius: 50%;
+
+
+    color: #36b37e;
+    font-size: 35px;
+}
+
+
+.success-popup h2 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+
+
+    margin-bottom: 12px;
+}
+
+
+.success-popup p {
+    font-size: 13px;
+    line-height: 20px;
+    color: #626262;
+
+
+    margin-bottom: 24px;
+}
+
+
+.success-popup .btn-primary {
+    max-width: 120px;
+    margin: 0 auto;
+}
+
+
+@keyframes popupIn {
+
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+
+@media (max-width: 1000px) {
+
+
+    .illustration-left,
+    .illustration-right {
+        width: 230px;
+        height: 230px;
+    }
+
+
+}
+
+
+@media (max-width: 800px) {
+
+
+    .background-illustrations {
+        display: none;
+    }
+
+
+}
+
+
+@media (max-width: 420px) {
+
+
+    body {
+        background-color: white;
+        padding: 32px 16px;
+        align-items: flex-start;
+    }
+
+
+    .login-container {
+        max-width: 100%;
+    }
+
+
+    .login-card {
+        padding: 24px 16px;
+        box-shadow: none;
+    }
+
+
+    .sub-text {
+        white-space: normal;
+    }
+
+
+    .success-popup {
+        padding: 24px;
+    }
+
+
+}

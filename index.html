@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+
+    <title>Jello — Login Simulation</title>
+
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+
+    <div class="background-illustrations">
+        <div class="illustration-left"></div>
+        <div class="illustration-right"></div>
+    </div>
+
+
+    <main class="login-container">
+        <section class="login-card">
+
+
+            <!-- BRAND HEADER -->
+
+
+            <div class="brand-header">
+
+
+                <svg width="37" height="37"
+                     viewBox="0 0 40 40"
+                     aria-hidden="true">
+
+
+                    <rect width="40" height="40"
+                          rx="10" fill="#1868db"/>
+
+
+                    <path d="M13 10H27V25
+                             Q27 32 20 32
+                             Q13 32 13 25"
+                          fill="none"
+                          stroke="white"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+
+                </svg>
+
+
+                <span class="brand-name">Jello</span>
+
+
+            </div>
+
+
+            <h1>Log in to continue</h1>
+
+
+            <!-- EMAIL SECTION -->
+
+
+            <div class="form-group" id="emailGroup">
+
+
+                <label class="field-label" for="demoEmail">
+                    Email <span class="required">*</span>
+                </label>
+
+
+                <input type="email"
+                       id="demoEmail"
+                       class="email-preview"
+                       autocomplete="off"
+                       spellcheck="false">
+
+
+            </div>
+
+
+            <!-- PASSWORD SECTION -->
+
+
+            <div class="form-group"
+                 id="passwordGroup" hidden>
+
+
+                <label class="field-label" for="demoPassword">
+                    Password <span class="required">*</span>
+                </label>
+
+
+                <input type="password"
+                       id="demoPassword"
+                       class="password-preview"
+                       autocomplete="off">
+
+
+            </div>
+
+
+            <!-- REMEMBER ME -->
+
+
+            <div class="remember-me">
+
+
+                <input type="checkbox" id="remember">
+
+
+                <label for="remember">
+                    Remember me
+                </label>
+
+
+                <span class="info-icon"
+                      title="Nothing is saved">
+                    i
+                </span>
+
+
+            </div>
+
+
+            <!-- CONTINUE / SUBMIT BUTTON -->
+
+
+            <button type="button"
+                    class="btn-primary"
+                    id="submitBtn">
+                Continue
+            </button>
+
+
+            <p id="statusMessage"
+               role="status"
+               hidden>
+            </p>
+
+
+            <!-- PASSKEY -->
+
+
+            <div class="divider-text">
+                Or login with:
+            </div>
+
+
+            <div class="btn-social">
+
+
+                <svg class="icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2">
+
+
+                    <circle cx="8" cy="8" r="5"/>
+                    <path d="M12 12L22 22M17 17L20 14"/>
+
+
+                </svg>
+
+
+                Passkey
+
+
+            </div>
+
+
+            <!-- SOCIAL LOGIN OPTIONS -->
+
+
+            <div class="divider-text">
+                Or continue with:
+            </div>
+
+
+            <div class="social-group">
+
+
+                <div class="btn-social">
+
+
+                    <img
+                        src="https://www.svgrepo.com/show/475656/google-color.svg"
+                        class="icon"
+                        alt="">
+
+
+                    Google
+
+
+                </div>
+
+
+                <div class="btn-social">
+
+
+                    <img
+                        src="https://www.svgrepo.com/show/452062/microsoft.svg"
+                        class="icon"
+                        alt="">
+
+
+                    Microsoft
+
+
+                </div>
+
+
+                <div class="btn-social">
+
+
+                    <img
+                        src="https://www.svgrepo.com/show/511330/apple-173.svg"
+                        class="icon"
+                        alt="">
+
+
+                    Apple
+
+
+                </div>
+
+
+                <div class="btn-social">
+
+
+                    <img
+                        src="https://www.svgrepo.com/show/448248/slack.svg"
+                        class="icon"
+                        alt="">
+
+
+                    Slack
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- HELP LINKS -->
+
+
+            <div class="help-links">
+
+
+                <span class="link">
+                    Can't log in?
+                </span>
+
+
+                <span>•</span>
+
+
+                <span class="link">
+                    Create an account
+                </span>
+
+
+            </div>
+
+
+            <hr class="footer-divider">
+
+
+            <!-- MALASIAN FOOTER -->
+
+
+            <footer class="brand-footer">
+
+
+                <div class="brand-logo">
+
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="3"
+                         stroke-linejoin="round">
+
+
+                        <path d="M3 20V4L12 14L21 4V20"/>
+
+
+                    </svg>
+
+
+                    <span>MALASIAN</span>
+
+
+                </div>
+
+
+                <p class="sub-text">
+
+
+                    <span class="link">
+                        One account ↗
+                    </span>
+
+
+                    for all demo applications.
+
+
+                </p>
+
+
+                <p class="legal-links">
+
+
+                    <span class="link">
+                        Privacy Policy ↗
+                    </span>
+
+
+                    <span> • </span>
+
+
+                    <span class="link">
+                        User Notice ↗
+                    </span>
+
+
+                </p>
+
+
+            </footer>
+
+
+        </section>
+    </main>
+
+
+    <!-- SUCCESS POPUP -->
+
+
+    <dialog id="successPopup"
+            class="success-popup"
+            aria-labelledby="popupTitle">
+
+
+        <div class="success-icon">✓</div>
+
+
+        <h2 id="popupTitle">
+            Demo sign-in successful
+        </h2>
+
+
+        <p>
+            Login simulation completed.
+            No real authentication was performed.
+        </p>
+
+
+        <button type="button"
+                class="btn-primary"
+                id="closePopupBtn">
+            OK
+        </button>
+
+
+    </dialog>
+
+
+</body>
+</html>
